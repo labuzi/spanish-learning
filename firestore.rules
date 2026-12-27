@@ -1,0 +1,356 @@
+rules_version = '2';
+
+// =============================================================================
+// Assumed Data Model — Spanish 180-Day Learning PWA (Firebase Auth + Firestore)
+// =============================================================================
+//
+// Strictly per-user isolated under /users/{userId}. No collection is publicly
+// readable or readable across different authenticated users (protects PII).
+//
+// Collection: users
+// Document ID: {userId} (must equal request.auth.uid)
+// Fields:
+//   - displayName: string (optional, 0..100 chars) - User display name
+//   - email: string (optional, 0..200 chars, empty or valid email format) - PII
+//   - completedDays: list<int> (optional, <= 180 items, each integer in 1..180)
+//   - streak: int (optional, 0..1000) - Consecutive study days
+//   - lastStudyDate: string (optional, 0..32 chars) - Last study date label
+//   - settings: map (optional, whitelisted keys only):
+//       - voiceLang: string (optional, 'es-ES' | 'es-MX')
+//       - speechRate: number (optional, 0.5..1.5)
+//       - theme: string (optional, 'light' | 'dark' | 'auto')
+//       - dailyGoal: int (optional, 1..10)
+//   - updatedAt: timestamp | int (required, non-negative epoch ms <= year 9999)
+//   - createdAt: timestamp | int (optional, non-negative epoch ms; immutable
+//       once present on update)
+//
+// Collection: users/{userId}/lessons
+// Document ID: {lessonId} (e.g., 'day-001'..'day-180', safe slug <= 64 chars)
+// Fields:
+//   - day: int (required, 1..180, immutable on update)
+//   - completed: bool (required)
+//   - completedAt: string | null (optional, 0..40 chars if string)
+//   - score: int | null (optional, 0..100 if int)
+//   - maxScore: int | null (optional, 0..100 if int)
+//   - drafts: map (optional, <= 60 keys) - Per-exercise user draft answers
+//   - selfMarks: map (optional, <= 60 keys) - Per-exercise self-check marks
+//   - note: string (optional, 0..5000 chars) - Personal lesson study notes
+//   - updatedAt: timestamp | int (required, non-negative epoch ms)
+//
+// Collection: users/{userId}/vocab
+// Document ID: {vocabId} (e.g., 'd001-hola-a1b2c3d4e5', safe slug <= 100 chars)
+// Fields:
+//   - vocabId: string (optional, 0..100 chars)
+//   - word: string (required, 1..120 chars)
+//   - day: int (required, 1..180)
+//   - level: int (required, 0..3; 0=new, 1=fuzzy, 2=familiar, 3=mastered)
+//   - reviewCount: int (required, 0..10000)
+//   - nextReviewAt: timestamp | int | null (required key; null or valid epoch)
+//   - favorite: bool (required)
+//   - updatedAt: timestamp | int (required, non-negative epoch ms)
+//
+// Collection: users/{userId}/mistakes
+// Document ID: {mistakeId} (auto-ID or safe slug <= 100 chars)
+// Fields:
+//   - day: int (required, 1..180)
+//   - section: string (required, 0..200 chars)
+//   - question: string (required, 1..2000 chars)
+//   - userAnswer: string (optional, 0..2000 chars)
+//   - correctAnswer: string (optional, 0..2000 chars)
+//   - note: string (optional, 0..2000 chars)
+//   - resolved: bool (required)
+//   - createdAt: timestamp | int (required, non-negative epoch ms, immutable)
+//   - updatedAt: timestamp | int (required, non-negative epoch ms)
+//
+// Architectural Notes:
+//   1. Offline-first PWA sync: Client-generated epoch timestamps (int >= 0) are
+//      allowed alongside Firestore serverTimestamp() (timestamp), so offline
+//      progress synced later is not rejected by recency checks.
+//   2. Subcollection access under users/{userId} intentionally does not require
+//      exists(/users/{userId}) so new-user onSnapshot listeners, parallel
+//      offline-to-cloud batch sync, and account cleanup work without extra
+//      billable exists() reads or cross-user exposure.
+//   3. Dynamic-key maps (`drafts`, `selfMarks`) are bounded to <= 60 keys;
+//      Firestore Rules CEL cannot iterate over dynamic map keys to cap each
+//      individual entry's byte size (Firestore's 1 MiB document limit applies).
+// =============================================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // =========================================================================
+    // Helper Functions
+    // =========================================================================
+
+    // Check if the requester is authenticated via Firebase Auth
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Check if the authenticated user owns the target userId namespace
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Validate safe document ID characters and bounded length on creation
+    function isValidDocId(docId, maxLen) {
+      return docId is string &&
+             docId.size() >= 1 &&
+             docId.size() <= maxLen &&
+             docId.matches('^[a-zA-Z0-9_-]+$');
+    }
+
+    // Validate that all required fields exist on the post-write document
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    // Validate that the document contains only explicitly whitelisted fields
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    // Validate that required immutable fields are neither altered nor deleted
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    // Validate that an optional field, once written, cannot be altered/deleted
+    function isOptionalFieldImmutableIfPresent(field) {
+      return !(field in resource.data) ||
+             (field in request.resource.data &&
+              request.resource.data[field] == resource.data[field]);
+    }
+
+    // Validate a string value with explicit minimum and maximum lengths
+    function isStringInRange(val, minLen, maxLen) {
+      return val is string &&
+             val.size() >= minLen &&
+             val.size() <= maxLen;
+    }
+
+    // Validate an optional string field on a map
+    function isValidOptionalString(data, field, minLen, maxLen) {
+      return !(field in data) || isStringInRange(data[field], minLen, maxLen);
+    }
+
+    // Validate an optional nullable string field on a map
+    function isValidOptionalNullableString(data, field, minLen, maxLen) {
+      return !(field in data) ||
+             data[field] == null ||
+             isStringInRange(data[field], minLen, maxLen);
+    }
+
+    // Validate an integer value within inclusive bounds [minVal, maxVal]
+    function isIntInRange(val, minVal, maxVal) {
+      return val is int && val >= minVal && val <= maxVal;
+    }
+
+    // Validate an optional integer field within inclusive bounds
+    function isValidOptionalInt(data, field, minVal, maxVal) {
+      return !(field in data) || isIntInRange(data[field], minVal, maxVal);
+    }
+
+    // Validate an optional nullable integer field within inclusive bounds
+    function isValidOptionalNullableInt(data, field, minVal, maxVal) {
+      return !(field in data) ||
+             data[field] == null ||
+             isIntInRange(data[field], minVal, maxVal);
+    }
+
+    // Validate email address format and bounded length
+    function isValidEmail(email) {
+      return email is string &&
+             email.size() <= 200 &&
+             email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
+    }
+
+    // Validate a Firestore timestamp or non-negative integer epoch (up to 9999-12-31 ms)
+    function isValidTimestampOrEpoch(val) {
+      return val is timestamp || (val is int && val >= 0 && val <= 253402300799999);
+    }
+
+    // Validate a map value and enforce a maximum key count
+    function isValidBoundedMap(val, maxKeys) {
+      return val is map && val.size() <= maxKeys;
+    }
+
+    // Whitelist of all valid curriculum day integers (1..180) for deep list validation
+    function validDayNumbers() {
+      return [
+        1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
+        11, 12, 13, 14, 15, 16, 17, 18, 19, 20,
+        21, 22, 23, 24, 25, 26, 27, 28, 29, 30,
+        31, 32, 33, 34, 35, 36, 37, 38, 39, 40,
+        41, 42, 43, 44, 45, 46, 47, 48, 49, 50,
+        51, 52, 53, 54, 55, 56, 57, 58, 59, 60,
+        61, 62, 63, 64, 65, 66, 67, 68, 69, 70,
+        71, 72, 73, 74, 75, 76, 77, 78, 79, 80,
+        81, 82, 83, 84, 85, 86, 87, 88, 89, 90,
+        91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
+        101, 102, 103, 104, 105, 106, 107, 108, 109, 110,
+        111, 112, 113, 114, 115, 116, 117, 118, 119, 120,
+        121, 122, 123, 124, 125, 126, 127, 128, 129, 130,
+        131, 132, 133, 134, 135, 136, 137, 138, 139, 140,
+        141, 142, 143, 144, 145, 146, 147, 148, 149, 150,
+        151, 152, 153, 154, 155, 156, 157, 158, 159, 160,
+        161, 162, 163, 164, 165, 166, 167, 168, 169, 170,
+        171, 172, 173, 174, 175, 176, 177, 178, 179, 180
+      ];
+    }
+
+    // =========================================================================
+    // Domain Validators (Invoked on BOTH create and update to prevent bypass)
+    // =========================================================================
+
+    function isValidSettings(settings) {
+      return settings is map &&
+             settings.keys().hasOnly(['voiceLang', 'speechRate', 'theme', 'dailyGoal']) &&
+             (!('voiceLang' in settings) ||
+               (settings.voiceLang is string && settings.voiceLang in ['es-ES', 'es-MX'])) &&
+             (!('speechRate' in settings) ||
+               (settings.speechRate is number &&
+                settings.speechRate >= 0.5 &&
+                settings.speechRate <= 1.5)) &&
+             (!('theme' in settings) ||
+               (settings.theme is string && settings.theme in ['light', 'dark', 'auto'])) &&
+             (!('dailyGoal' in settings) ||
+               isIntInRange(settings.dailyGoal, 1, 10));
+    }
+
+    function isValidUser(data) {
+      return hasOnlyAllowedFields([
+               'displayName', 'email', 'completedDays', 'streak',
+               'lastStudyDate', 'settings', 'updatedAt', 'createdAt'
+             ]) &&
+             hasRequiredFields(['updatedAt']) &&
+             isValidOptionalString(data, 'displayName', 0, 100) &&
+             (!('email' in data) ||
+               (data.email is string &&
+                data.email.size() <= 200 &&
+                (data.email == '' || isValidEmail(data.email)))) &&
+             (!('completedDays' in data) ||
+               (data.completedDays is list &&
+                data.completedDays.size() <= 180 &&
+                data.completedDays.hasOnly(validDayNumbers()))) &&
+             isValidOptionalInt(data, 'streak', 0, 1000) &&
+             isValidOptionalString(data, 'lastStudyDate', 0, 32) &&
+             (!('settings' in data) || isValidSettings(data.settings)) &&
+             isValidTimestampOrEpoch(data.updatedAt) &&
+             (!('createdAt' in data) || isValidTimestampOrEpoch(data.createdAt));
+    }
+
+    function isValidLesson(data) {
+      return hasOnlyAllowedFields([
+               'day', 'completed', 'completedAt', 'score', 'maxScore',
+               'drafts', 'selfMarks', 'note', 'updatedAt'
+             ]) &&
+             hasRequiredFields(['day', 'completed', 'updatedAt']) &&
+             isIntInRange(data.day, 1, 180) &&
+             data.completed is bool &&
+             isValidOptionalNullableString(data, 'completedAt', 0, 40) &&
+             isValidOptionalNullableInt(data, 'score', 0, 100) &&
+             isValidOptionalNullableInt(data, 'maxScore', 0, 100) &&
+             (!('drafts' in data) || isValidBoundedMap(data.drafts, 60)) &&
+             (!('selfMarks' in data) || isValidBoundedMap(data.selfMarks, 60)) &&
+             isValidOptionalString(data, 'note', 0, 5000) &&
+             isValidTimestampOrEpoch(data.updatedAt);
+    }
+
+    function isValidVocab(data) {
+      return hasOnlyAllowedFields([
+               'vocabId', 'word', 'day', 'level', 'reviewCount',
+               'nextReviewAt', 'favorite', 'updatedAt'
+             ]) &&
+             hasRequiredFields([
+               'word', 'day', 'level', 'reviewCount',
+               'nextReviewAt', 'favorite', 'updatedAt'
+             ]) &&
+             isValidOptionalString(data, 'vocabId', 0, 100) &&
+             isStringInRange(data.word, 1, 120) &&
+             isIntInRange(data.day, 1, 180) &&
+             isIntInRange(data.level, 0, 3) &&
+             isIntInRange(data.reviewCount, 0, 10000) &&
+             (data.nextReviewAt == null || isValidTimestampOrEpoch(data.nextReviewAt)) &&
+             data.favorite is bool &&
+             isValidTimestampOrEpoch(data.updatedAt);
+    }
+
+    function isValidMistake(data) {
+      return hasOnlyAllowedFields([
+               'day', 'section', 'question', 'userAnswer', 'correctAnswer',
+               'note', 'resolved', 'createdAt', 'updatedAt'
+             ]) &&
+             hasRequiredFields([
+               'day', 'section', 'question', 'resolved', 'createdAt', 'updatedAt'
+             ]) &&
+             isIntInRange(data.day, 1, 180) &&
+             isStringInRange(data.section, 0, 200) &&
+             isStringInRange(data.question, 1, 2000) &&
+             isValidOptionalString(data, 'userAnswer', 0, 2000) &&
+             isValidOptionalString(data, 'correctAnswer', 0, 2000) &&
+             isValidOptionalString(data, 'note', 0, 2000) &&
+             data.resolved is bool &&
+             isValidTimestampOrEpoch(data.createdAt) &&
+             isValidTimestampOrEpoch(data.updatedAt);
+    }
+
+    // =========================================================================
+    // User-Scoped Collections (Strict Per-User Isolation)
+    // =========================================================================
+
+    match /users/{userId} {
+      // Owner-only access protects PII (email) and private preferences
+      allow read: if isOwner(userId);
+      allow create: if isOwner(userId) &&
+                       isValidUser(request.resource.data);
+      allow update: if isOwner(userId) &&
+                       isValidUser(request.resource.data) &&
+                       isOptionalFieldImmutableIfPresent('createdAt');
+      allow delete: if isOwner(userId);
+
+      // Per-day study progress, quiz scores, exercise drafts, and notes
+      match /lessons/{lessonId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId) &&
+                         isValidDocId(lessonId, 64) &&
+                         isValidLesson(request.resource.data);
+        allow update: if isOwner(userId) &&
+                         isValidLesson(request.resource.data) &&
+                         areImmutableFieldsUnchanged(['day']);
+        allow delete: if isOwner(userId);
+      }
+
+      // Per-word mastery and SRS review schedule
+      match /vocab/{vocabId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId) &&
+                         isValidDocId(vocabId, 100) &&
+                         isValidVocab(request.resource.data);
+        allow update: if isOwner(userId) &&
+                         isValidVocab(request.resource.data);
+        allow delete: if isOwner(userId);
+      }
+
+      // Personal mistake notebook
+      match /mistakes/{mistakeId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId) &&
+                         isValidDocId(mistakeId, 100) &&
+                         isValidMistake(request.resource.data);
+        allow update: if isOwner(userId) &&
+                         isValidMistake(request.resource.data) &&
+                         areImmutableFieldsUnchanged(['createdAt']);
+        allow delete: if isOwner(userId);
+      }
+    }
+
+    // =========================================================================
+    // Default Deny Catch-All
+    // =========================================================================
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,445 @@
+{
+  "appTitle": "西班牙语 180 天冲刺（A1 → B2）",
+  "builtAt": "2026-12-27T18:17:21Z",
+  "stats": {
+    "publishedDays": 14,
+    "totalTargetDays": 180,
+    "vocabCount": 228,
+    "grammarCount": 21,
+    "latestDay": 14
+  },
+  "progress": {
+    "meta": {
+      "currentLevel": "CEFR A1（入门级）",
+      "goalMode": "**180 天冲刺版**（约 6 个月直达 B2；每天 2 个核心语法点 + 15–20 词 + 巩固练习；每第 7 课为周复盘与阶段小测）",
+      "currentProgress": "已完成第 4 课 / 共 180 课（已备好讲义至第 14 课；**学习者基础备注**：已掌握全部西班牙语发音规则，后续课程无需从零教发音，直接聚焦语法与词汇）",
+      "lastStudyDate": "2026-12-02",
+      "nextPlan": "Day 005 — **规则动词陈述式现在时（`-ar / -er / -ir`）与否定/疑问语序**",
+      "totalTargetDays": 180
+    },
+    "stages": [
+      {
+        "title": "阶段一：A1 入门（Day 001 – Day 025，共 25 天，目标 ~500 词）",
+        "level": "A1",
+        "startDay": 1,
+        "endDay": 25,
+        "totalDays": 25,
+        "items": [
+          {
+            "done": true,
+            "startDay": 1,
+            "endDay": 1,
+            "isRange": false,
+            "textMd": "**Day 001**：基础发音规则、主格人称代词与基础问候（2026-12-01）",
+            "text": "Day 001：基础发音规则、主格人称代词与基础问候（2026-12-01）"
+          },
+          {
+            "done": true,
+            "startDay": 2,
+            "endDay": 2,
+            "isRange": false,
+            "textMd": "**Day 002**：名词阴阳性、单复数变化与冠词（2026-12-01）",
+            "text": "Day 002：名词阴阳性、单复数变化与冠词（2026-12-01）"
+          },
+          {
+            "done": true,
+            "startDay": 3,
+            "endDay": 3,
+            "isRange": false,
+            "textMd": "**Day 003**：系动词 `ser` 陈述式现在时与基础自我介绍（2026-12-01）",
+            "text": "Day 003：系动词 ser 陈述式现在时与基础自我介绍（2026-12-01）"
+          },
+          {
+            "done": true,
+            "startDay": 4,
+            "endDay": 4,
+            "isRange": false,
+            "textMd": "**Day 004**：系动词 `estar` 陈述式现在时 + `ser` vs `estar` 核心区分（2026-12-02）",
+            "text": "Day 004：系动词 estar 陈述式现在时 + ser vs estar 核心区分（2026-12-02）"
+          },
+          {
+            "done": false,
+            "startDay": 5,
+            "endDay": 5,
+            "isRange": false,
+            "textMd": "**Day 005**：规则动词陈述式现在时（`-ar / -er / -ir`）与否定/疑问语序（讲义已备）",
+            "text": "Day 005：规则动词陈述式现在时（-ar / -er / -ir）与否定/疑问语序（讲义已备）"
+          },
+          {
+            "done": false,
+            "startDay": 6,
+            "endDay": 6,
+            "isRange": false,
+            "textMd": "**Day 006**：高频不规则动词（`tener`, `ir`, `hacer`, `venir`）与数字 0–1000（讲义已备）",
+            "text": "Day 006：高频不规则动词（tener, ir, hacer, venir）与数字 0–1000（讲义已备）"
+          },
+          {
+            "done": false,
+            "startDay": 7,
+            "endDay": 7,
+            "isRange": false,
+            "textMd": "**Day 007**：**第 1 周复盘与阶段小测**（Day 001–006 综合巩固）（讲义已备）",
+            "text": "Day 007：第 1 周复盘与阶段小测（Day 001–006 综合巩固）（讲义已备）"
+          },
+          {
+            "done": false,
+            "startDay": 8,
+            "endDay": 8,
+            "isRange": false,
+            "textMd": "**Day 008**：词干变音动词（`e→ie / o→ue / e→i`）与常见日常动作（讲义已备）",
+            "text": "Day 008：词干变音动词（e→ie / o→ue / e→i）与常见日常动作（讲义已备）"
+          },
+          {
+            "done": false,
+            "startDay": 9,
+            "endDay": 9,
+            "isRange": false,
+            "textMd": "**Day 009**：形容词的性数配合与位置，及常见人物/物品描述（讲义已备）",
+            "text": "Day 009：形容词的性数配合与位置，及常见人物/物品描述（讲义已备）"
+          },
+          {
+            "done": false,
+            "startDay": 10,
+            "endDay": 10,
+            "isRange": false,
+            "textMd": "**Day 010**：物主形容词（`mi / tu / su`）与指示形容词（`este / ese / aquel`），及家庭与物品归属表达（讲义已备）",
+            "text": "Day 010：物主形容词（mi / tu / su）与指示形容词（este / ese / aquel），及家庭与物品归属表达（讲义已备）"
+          },
+          {
+            "done": false,
+            "startDay": 11,
+            "endDay": 11,
+            "isRange": false,
+            "textMd": "**Day 011**：存在动词 `hay` 与 `hay` vs `estar` 核心区分，及常见场所与家居方位表达（讲义已备）",
+            "text": "Day 011：存在动词 hay 与 hay vs estar 核心区分，及常见场所与家居方位表达（讲义已备）"
+          },
+          {
+            "done": false,
+            "startDay": 12,
+            "endDay": 12,
+            "isRange": false,
+            "textMd": "**Day 012**：时间表达（`¿Qué hora es?` / `¿A qué hora...?`）与日常作息时间段（讲义已备）",
+            "text": "Day 012：时间表达（¿Qué hora es? / ¿A qué hora...?）与日常作息时间段（讲义已备）"
+          },
+          {
+            "done": false,
+            "startDay": 13,
+            "endDay": 13,
+            "isRange": false,
+            "textMd": "**Day 013**：星期、月份与日期表达（`¿Qué día es hoy?` / `¿A cuántos estamos?`），及 `el lunes` vs `los lunes`（讲义已备）",
+            "text": "Day 013：星期、月份与日期表达（¿Qué día es hoy? / ¿A cuántos estamos?），及 el lunes vs los lunes（讲义已备）"
+          },
+          {
+            "done": false,
+            "startDay": 14,
+            "endDay": 14,
+            "isRange": false,
+            "textMd": "**Day 014**：**第 2 周复盘与阶段小测**（Day 008–013 综合巩固）（讲义已备）",
+            "text": "Day 014：第 2 周复盘与阶段小测（Day 008–013 综合巩固）（讲义已备）"
+          },
+          {
+            "done": false,
+            "startDay": 15,
+            "endDay": 21,
+            "isRange": true,
+            "textMd": "**Day 015–021**：代词式动词（日常作息）、`gustar / encantar` 类动词、近将来时 `ir a + inf.`、正在进行时 `estar + gerundio`、高频介词 + 第 3 周复盘",
+            "text": "Day 015–021：代词式动词（日常作息）、gustar / encantar 类动词、近将来时 ir a + inf.、正在进行时 estar + gerundio、高频介词 + 第 3 周复盘"
+          },
+          {
+            "done": false,
+            "startDay": 22,
+            "endDay": 25,
+            "isRange": true,
+            "textMd": "**Day 022–025**：频率副词、情态动词（`poder / deber / tener que`）、A1 综合读写与结业测验",
+            "text": "Day 022–025：频率副词、情态动词（poder / deber / tener que）、A1 综合读写与结业测验"
+          }
+        ]
+      },
+      {
+        "title": "阶段二：A2 初级（Day 026 – Day 060，共 35 天，累计 ~1,200 词）",
+        "level": "A2",
+        "startDay": 26,
+        "endDay": 60,
+        "totalDays": 35,
+        "items": [
+          {
+            "done": false,
+            "startDay": 26,
+            "endDay": 35,
+            "isRange": true,
+            "textMd": "**Day 026–035**：陈述式现在完成时（Pretérito Perfecto）、不规则过去分词、直接宾语代词与间接宾语代词（`lo/la/le/se` 双宾语语序）",
+            "text": "Day 026–035：陈述式现在完成时（Pretérito Perfecto）、不规则过去分词、直接宾语代词与间接宾语代词（lo/la/le/se 双宾语语序）"
+          },
+          {
+            "done": false,
+            "startDay": 36,
+            "endDay": 48,
+            "isRange": true,
+            "textMd": "**Day 036–048**：陈述式简单过去时（Pretérito Indefinido，规则+全套高频不规则）、陈述式过去未完成时（Pretérito Imperfecto）",
+            "text": "Day 036–048：陈述式简单过去时（Pretérito Indefinido，规则+全套高频不规则）、陈述式过去未完成时（Pretérito Imperfecto）"
+          },
+          {
+            "done": false,
+            "startDay": 49,
+            "endDay": 60,
+            "isRange": true,
+            "textMd": "**Day 049–060**：简单过去时 vs 过去未完成时叙事对比、比较级与最高级、肯定命令式基础、不定代词（`algo/nada/alguien/nadie`）+ A2 结业测验",
+            "text": "Day 049–060：简单过去时 vs 过去未完成时叙事对比、比较级与最高级、肯定命令式基础、不定代词（algo/nada/alguien/nadie）+ A2 结业测验"
+          }
+        ]
+      },
+      {
+        "title": "阶段三：B1 中级（Day 061 – Day 115，共 55 天，累计 ~2,300 词）",
+        "level": "B1",
+        "startDay": 61,
+        "endDay": 115,
+        "totalDays": 55,
+        "items": [
+          {
+            "done": false,
+            "startDay": 61,
+            "endDay": 74,
+            "isRange": true,
+            "textMd": "**Day 061–074**：过去完成时（Pluscuamperfecto）、简单将来时（Futuro Simple）与表推测用法、条件式（Condicional Simple）与委婉表达",
+            "text": "Day 061–074：过去完成时（Pluscuamperfecto）、简单将来时（Futuro Simple）与表推测用法、条件式（Condicional Simple）与委婉表达"
+          },
+          {
+            "done": false,
+            "startDay": 75,
+            "endDay": 92,
+            "isRange": true,
+            "textMd": "**Day 075–092**：**虚拟式现在时（Presente de Subjuntivo）**变位与核心触发场景（愿望、情感、建议、怀疑、评价、时间从句 `cuando`）",
+            "text": "Day 075–092：虚拟式现在时（Presente de Subjuntivo）变位与核心触发场景（愿望、情感、建议、怀疑、评价、时间从句 cuando）"
+          },
+          {
+            "done": false,
+            "startDay": 93,
+            "endDay": 104,
+            "isRange": true,
+            "textMd": "**Day 093–104**：肯定与否定命令式完整体系（含带代词位置）、关系从句（`que / quien / donde / el que / cuyo`）",
+            "text": "Day 093–104：肯定与否定命令式完整体系（含带代词位置）、关系从句（que / quien / donde / el que / cuyo）"
+          },
+          {
+            "done": false,
+            "startDay": 105,
+            "endDay": 115,
+            "isRange": true,
+            "textMd": "**Day 105–115**：`por` vs `para` 系统辨析、常用连词（`aunque / para que / sin que / antes de que`）、B1 综合读写与结业测验",
+            "text": "Day 105–115：por vs para 系统辨析、常用连词（aunque / para que / sin que / antes de que）、B1 综合读写与结业测验"
+          }
+        ]
+      },
+      {
+        "title": "阶段四：B2 中高级（Day 116 – Day 180，共 65 天，累计 ~3,600+ 词）",
+        "level": "B2",
+        "startDay": 116,
+        "endDay": 180,
+        "totalDays": 65,
+        "items": [
+          {
+            "done": false,
+            "startDay": 116,
+            "endDay": 130,
+            "isRange": true,
+            "textMd": "**Day 116–130**：**虚拟式过去未完成时（Imperfecto de Subjuntivo）**、三类 `si` 条件句、虚拟式现在完成时与过去完成时",
+            "text": "Day 116–130：虚拟式过去未完成时（Imperfecto de Subjuntivo）、三类 si 条件句、虚拟式现在完成时与过去完成时"
+          },
+          {
+            "done": false,
+            "startDay": 131,
+            "endDay": 145,
+            "isRange": true,
+            "textMd": "**Day 131–145**：间接引语与完整时态呼应（Estilo Indirecto）、复合将来时与复合条件式",
+            "text": "Day 131–145：间接引语与完整时态呼应（Estilo Indirecto）、复合将来时与复合条件式"
+          },
+          {
+            "done": false,
+            "startDay": 146,
+            "endDay": 160,
+            "isRange": true,
+            "textMd": "**Day 146–160**：被动语态（`ser + 过去分词`）、`se` 的全功能辨析（被动 `se`、无人称 `se`、意外 `se`、相互 `se`）、动词短语（Perífrasis verbales）",
+            "text": "Day 146–160：被动语态（ser + 过去分词）、se 的全功能辨析（被动 se、无人称 se、意外 se、相互 se）、动词短语（Perífrasis verbales）"
+          },
+          {
+            "done": false,
+            "startDay": 161,
+            "endDay": 180,
+            "isRange": true,
+            "textMd": "**Day 161–180**：B2 高阶语篇连接词（因果/让步/转折/递进）、地道习语与高频搭配、DELE B2 模拟阅读写作与综合结业测评",
+            "text": "Day 161–180：B2 高阶语篇连接词（因果/让步/转折/递进）、地道习语与高频搭配、DELE B2 模拟阅读写作与综合结业测评"
+          }
+        ]
+      }
+    ]
+  },
+  "lessonIndex": [
+    {
+      "day": 1,
+      "id": "day-001",
+      "level": "A1",
+      "title": "西班牙语基础发音、主格人称代词与日常问候",
+      "date": "2026-12-01",
+      "dateIso": "2026-12-01",
+      "vocabCount": 10,
+      "isWeeklyReview": false,
+      "isQuiz": false,
+      "filename": "notes/Day001-pronunciation-and-pronouns.md"
+    },
+    {
+      "day": 2,
+      "id": "day-002",
+      "level": "A1",
+      "title": "名词的阴阳性、单复数变化与冠词",
+      "date": "2026-12-01",
+      "dateIso": "2026-12-01",
+      "vocabCount": 10,
+      "isWeeklyReview": false,
+      "isQuiz": false,
+      "filename": "notes/Day002-nouns-and-articles.md"
+    },
+    {
+      "day": 3,
+      "id": "day-003",
+      "level": "A1",
+      "title": "系动词 `ser` 的陈述式现在时变位与基础自我介绍",
+      "date": "2026-12-01",
+      "dateIso": "2026-12-01",
+      "vocabCount": 10,
+      "isWeeklyReview": false,
+      "isQuiz": false,
+      "filename": "notes/Day003-verb-ser-and-introduction.md"
+    },
+    {
+      "day": 4,
+      "id": "day-004",
+      "level": "A1",
+      "title": "系动词 `estar` 陈述式现在时与 `ser` vs `estar` 核心区分",
+      "date": "2026-12-02",
+      "dateIso": "2026-12-02",
+      "vocabCount": 18,
+      "isWeeklyReview": false,
+      "isQuiz": false,
+      "filename": "notes/Day004-verb-estar-and-ser-vs-estar.md"
+    },
+    {
+      "day": 5,
+      "id": "day-005",
+      "level": "A1",
+      "title": "规则动词陈述式现在时（`-ar / -er / -ir`）与否定/疑问语序",
+      "date": "2026-12-03",
+      "dateIso": "2026-12-03",
+      "vocabCount": 18,
+      "isWeeklyReview": false,
+      "isQuiz": false,
+      "filename": "notes/Day005-regular-verbs-and-sentence-order.md"
+    },
+    {
+      "day": 6,
+      "id": "day-006",
+      "level": "A1",
+      "title": "高频不规则动词（`tener`, `ir`, `hacer`, `venir`）与数字 0–1000",
+      "date": "2026-12-06",
+      "dateIso": "2026-12-06",
+      "vocabCount": 18,
+      "isWeeklyReview": false,
+      "isQuiz": false,
+      "filename": "notes/Day006-irregular-verbs-and-numbers.md"
+    },
+    {
+      "day": 7,
+      "id": "day-007",
+      "level": "A1",
+      "title": "第 1 周复盘与阶段小测（Day 001–006 综合巩固）",
+      "date": "2026-12-08",
+      "dateIso": "2026-12-08",
+      "vocabCount": 15,
+      "isWeeklyReview": true,
+      "isQuiz": true,
+      "filename": "notes/Day007-week1-review-and-quiz.md"
+    },
+    {
+      "day": 8,
+      "id": "day-008",
+      "level": "A1",
+      "title": "词干变音动词（`e→ie / o→ue / e→i`）与常见日常动作",
+      "date": "2026-12-13",
+      "dateIso": "2026-12-13",
+      "vocabCount": 18,
+      "isWeeklyReview": false,
+      "isQuiz": false,
+      "filename": "notes/Day008-stem-changing-verbs.md"
+    },
+    {
+      "day": 9,
+      "id": "day-009",
+      "level": "A1",
+      "title": "形容词的性数配合与位置，及常见人物/物品描述",
+      "date": "2026-12-16",
+      "dateIso": "2026-12-16",
+      "vocabCount": 20,
+      "isWeeklyReview": false,
+      "isQuiz": false,
+      "filename": "notes/Day009-adjectives-agreement-and-position.md"
+    },
+    {
+      "day": 10,
+      "id": "day-010",
+      "level": "A1",
+      "title": "物主形容词、指示形容词及家庭与物品归属表达",
+      "date": "2026-12-17",
+      "dateIso": "2026-12-17",
+      "vocabCount": 18,
+      "isWeeklyReview": false,
+      "isQuiz": false,
+      "filename": "notes/Day010-possessives-and-demonstratives.md"
+    },
+    {
+      "day": 11,
+      "id": "day-011",
+      "level": "A1",
+      "title": "存在动词 `hay` 与 `hay` vs `estar` 核心区分，常见场所与家居方位",
+      "date": "2026-12-21",
+      "dateIso": "2026-12-21",
+      "vocabCount": 19,
+      "isWeeklyReview": false,
+      "isQuiz": false,
+      "filename": "notes/Day011-hay-vs-estar-and-places.md"
+    },
+    {
+      "day": 12,
+      "id": "day-012",
+      "level": "A1",
+      "title": "时间表达（`¿Qué hora es?` / `¿A qué hora...?`）与日常作息时间段",
+      "date": "2026-12-22",
+      "dateIso": "2026-12-22",
+      "vocabCount": 19,
+      "isWeeklyReview": false,
+      "isQuiz": false,
+      "filename": "notes/Day012-telling-time-and-daily-schedule.md"
+    },
+    {
+      "day": 13,
+      "id": "day-013",
+      "level": "A1",
+      "title": "星期、月份与日期表达（`¿Qué día es hoy?` / `¿A cuántos estamos?`），及 `el lunes` vs `los lunes`",
+      "date": "2026-12-24（jueves, Nochebuena 🎄）",
+      "dateIso": "2026-12-24",
+      "vocabCount": 19,
+      "isWeeklyReview": false,
+      "isQuiz": false,
+      "filename": "notes/Day013-days-months-and-dates.md"
+    },
+    {
+      "day": 14,
+      "id": "day-014",
+      "level": "A1",
+      "title": "第 2 周复盘与阶段小测（Day 008–013 综合巩固）",
+      "date": "2026-12-27（domingo）",
+      "dateIso": "2026-12-27",
+      "vocabCount": 16,
+      "isWeeklyReview": true,
+      "isQuiz": true,
+      "filename": "notes/Day014-week2-review-and-quiz.md"
+    }
+  ]
+}

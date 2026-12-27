@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#C83E2B">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="西语180天">
+  <title>西班牙语 180 天冲刺 · 随身网页小程序</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="top-left">
+        <button id="top-back-btn" class="icon-btn" style="display:none;" aria-label="返回">← 返回</button>
+        <div id="top-brand" class="brand-mark">ES</div>
+        <div id="top-title" class="top-title">西语 180 天冲刺</div>
+      </div>
+      <div class="top-actions">
+        <button id="sync-pill" class="sync-pill" title="云端同步状态">
+          <span class="dot"></span><span>本地模式</span>
+        </button>
+        <button id="top-accent-btn" class="icon-btn" title="切换西语发音口音">🇪🇸</button>
+        <button id="top-theme-btn" class="icon-btn" title="切换深浅主题">🌓</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <main id="main-view" class="main-view">
+      <div class="card empty-state">
+        <div class="emoji">🇪🇸</div>
+        <div style="font-weight:700;">正在加载 180 天西班牙语学习计划...</div>
+      </div>
+    </main>
+  </div>
+
+  <nav class="bottom-nav" aria-label="主导航">
+    <div class="bottom-nav-inner">
+      <button class="nav-item active" data-tab="today">
+        <span class="nav-ico">🏠</span>
+        <span>今日</span>
+      </button>
+      <button class="nav-item" data-tab="vocab">
+        <span class="nav-ico">🃏</span>
+        <span>词卡</span>
+      </button>
+      <button class="nav-item" data-tab="grammar">
+        <span class="nav-ico">📚</span>
+        <span>语法</span>
+      </button>
+      <button class="nav-item" data-tab="roadmap">
+        <span class="nav-ico">🗺️</span>
+        <span>路线</span>
+      </button>
+      <button class="nav-item" data-tab="profile">
+        <span class="nav-ico">☁️</span>
+        <span>我的</span>
+      </button>
+    </div>
+  </nav>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
