@@ -32,6 +32,19 @@ jobs:
       - name: Compile Markdown lessons to PWA JSON data
         run: python scripts/build_data.py
 
+      - name: Restore cached Spanish neural audio
+        uses: actions/cache@v4
+        with:
+          path: web/audio
+          key: spanish-audio-${{ hashFiles('web/data/lessons.json', 'web/data/vocabulary.json', 'web/data/grammar.json') }}
+          restore-keys: |
+            spanish-audio-
+
+      - name: Install TTS engines and generate missing Spanish audio clips
+        run: |
+          python -m pip install --quiet edge-tts gTTS
+          python scripts/build_audio.py es-ES es-MX
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 

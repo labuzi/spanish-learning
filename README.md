@@ -18,6 +18,7 @@
 3. 提交并推送至 GitHub：
    ```bash
    python scripts/build_data.py
+   python scripts/build_audio.py
    git add .
    git commit -m "feat: add Day 015 lesson"
    git push

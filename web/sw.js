@@ -1,4 +1,4 @@
-const CACHE_NAME = "spanish-180-v2";
+const CACHE_NAME = "spanish-180-v3";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
@@ -18,7 +18,8 @@ const STATIC_ASSETS = [
   "./data/manifest.json",
   "./data/lessons.json",
   "./data/vocabulary.json",
-  "./data/grammar.json"
+  "./data/grammar.json",
+  "./data/audio-manifest.json"
 ];
 
 self.addEventListener("install", (event) => {

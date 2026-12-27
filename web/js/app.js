@@ -3,7 +3,7 @@
  */
 
 import { escapeHtml, renderInline, renderMarkdown } from "./markdown.js";
-import { speakSpanish, stopSpeaking, setSpeechConfig } from "./speech.js";
+import { speakSpanish, stopSpeaking, setSpeechConfig, loadAudioManifest, getAudioEngineStatus } from "./speech.js";
 import { store } from "./storage.js";
 import { cloudSync } from "./firebase-sync.js";
 import { saveLocalFirebaseConfig, clearLocalFirebaseConfig } from "./firebase-config.js";
@@ -791,7 +791,8 @@ function renderProfileView(main) {
     </div>
 
     <div class="card">
-      <div style="font-size:16px;font-weight:800;margin-bottom:12px;">⚙️ 发音与显示设置</div>
+      <div style="font-size:16px;font-weight:800;margin-bottom:6px;">⚙️ 发音与显示设置</div>
+      <div class="muted" style="margin-bottom:12px;">🎙️ 当前母语语音引擎：<strong>${escapeHtml(getAudioEngineStatus().voiceName)}</strong>（已预载 ${getAudioEngineStatus().esCount} 条西班牙音 / ${getAudioEngineStatus().mxCount} 条拉美音）</div>
       <div class="row-between" style="margin-bottom:12px;">
         <span>西语朗读口音</span>
         <div class="row-gap">
@@ -1050,7 +1051,9 @@ async function bootstrap() {
     if (btn) {
       e.preventDefault();
       e.stopPropagation();
-      speakSpanish(btn.dataset.speak);
+      speakSpanish(btn.dataset.speak, {
+        onUnavailable: () => showToast("该句暂无预录音频，且当前设备未安装西班牙语语音包"),
+      });
     }
   });
 
@@ -1077,13 +1080,14 @@ async function bootstrap() {
 
   window.addEventListener("hashchange", handleHashRoute);
 
-  // 加载构建好的结构化课程数据
+  // 加载构建好的结构化课程数据与母语语音索引
   try {
     const [manifest, lessons, vocab, grammar] = await Promise.all([
       fetch("./data/manifest.json").then((r) => r.json()),
       fetch("./data/lessons.json").then((r) => r.json()),
       fetch("./data/vocabulary.json").then((r) => r.json()),
       fetch("./data/grammar.json").then((r) => r.json()),
+      loadAudioManifest(),
     ]);
     appState.manifest = manifest;
     appState.lessons = lessons;
